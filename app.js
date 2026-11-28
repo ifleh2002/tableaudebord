@@ -40,7 +40,7 @@
   $('#btn-inscription').addEventListener('click', async () => {
     const f = $('#form-connexion');
     if (!f.reportValidity()) return;
-    const { error } = await sb.auth.signUp({ email: f.email.value.trim(), password: f.motdepasse.value });
+    const { error } = await sb.auth.signUp({ email: f.email.value.trim(), password: f.motdepasse.value, options: { emailRedirectTo: location.origin } });
     if (error) return msgCnx('Création impossible : ' + error.message);
     msgCnx('Accès créé. Cliquez sur le lien de confirmation reçu par e-mail (même si la page qui s’ouvre ensuite ne répond pas), puis revenez ici pour vous connecter.', true);
   });
