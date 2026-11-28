@@ -34,7 +34,7 @@
     ev.preventDefault();
     const f = ev.currentTarget;
     const { error } = await sb.auth.signInWithPassword({ email: f.email.value.trim(), password: f.motdepasse.value });
-    if (error) return msgCnx(error.message === 'Email not confirmed' ? 'Confirmez d’abord votre e-mail (lien reçu par e-mail), puis reconnectez-vous.' : 'Connexion impossible : e-mail ou mot de passe incorrect.');
+    if (error) return msgCnx(error.message === 'Email not confirmed' ? 'Confirmez d’abord votre e-mail (lien reçu par e-mail), puis reconnectez-vous.' : 'Connexion impossible : e-mail ou mot de passe incorrect. Première visite ? Cliquez d’abord sur « Créer mon accès ». (' + error.message + ')');
     msgCnx('', true); afficherSelonSession();
   });
   $('#btn-inscription').addEventListener('click', async () => {
