@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Suivi des projets IA</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Connexion -->
+  <section class="tb-login" id="vue-connexion" hidden>
+    <header class="tb-hero">
+      <p class="tb-eyebrow">Tableau de bord · Projets IA</p>
+      <h1 class="tb-title">Connexion</h1>
+      <p class="tb-lede">Accès réservé. Connectez-vous avec votre e-mail et votre mot de passe.</p>
+    </header>
+    <form class="tb-form" id="form-connexion" autocomplete="on">
+      <label class="tb-field">E-mail
+        <input class="tb-input" name="email" type="email" required autocomplete="email">
+      </label>
+      <label class="tb-field">Mot de passe
+        <input class="tb-input" name="motdepasse" type="password" required minlength="8" autocomplete="current-password">
+      </label>
+      <div class="tb-bar">
+        <button type="submit" class="tb-btn tb-btn-primary" id="btn-connexion">Se connecter</button>
+        <button type="button" class="tb-btn" id="btn-inscription">Créer mon accès</button>
+      </div>
+      <p class="tb-msg" id="msg-connexion" role="status"></p>
+    </form>
+  </section>
+
+  <!-- Application -->
+  <div class="tb" id="vue-app" hidden>
+    <header class="tb-hero" id="entete">
+      <div class="tb-hero-top">
+        <p class="tb-eyebrow">Tableau de bord · Projets IA</p>
+        <div class="tb-user"><span id="user-email"></span><button type="button" class="tb-btn tb-btn-sm tb-btn-ghost" id="btn-deconnexion">Se déconnecter</button></div>
+      </div>
+      <h1 class="tb-title">Suivi des projets IA</h1>
+      <p class="tb-lede">Vos projets menés sur Claude, ChatGPT / Codex, Gemini et Google AI Studio, au même endroit. Actuellement <b data-k="en_cours">—</b> projet(s) en cours, dont <b data-k="en_retard">—</b> en retard sur l’échéance.</p>
+      <ul class="tb-chips" aria-label="Plateformes suivies"><li>Claude</li><li>ChatGPT</li><li>Codex</li><li>Gemini</li><li>Google AI Studio</li><li>GitHub</li></ul>
+    </header>
+
+    <p class="tb-empty tb-bad" id="erreur-globale" hidden></p>
+
+    <section class="tb-kpis" id="indicateurs" aria-label="Indicateurs">
+      <div class="tb-card" id="carte-total"><span class="tb-card-label"><span class="tb-ico" aria-hidden="true">📁</span>Projets suivis</span><span class="tb-card-val" data-k="total">—</span><span class="tb-card-note">Toutes plateformes</span></div>
+      <div class="tb-card" id="carte-encours"><span class="tb-card-label"><span class="tb-ico" aria-hidden="true">🚀</span>En cours</span><span class="tb-card-val" data-k="en_cours">—</span><span class="tb-card-note">Statut « En cours »</span></div>
+      <div class="tb-card" id="carte-termines"><span class="tb-card-label"><span class="tb-ico" aria-hidden="true">✅</span>Terminés</span><span class="tb-card-val" data-k="termines">—</span><span class="tb-card-note">Statut « Terminé »</span></div>
+      <div class="tb-card" id="carte-retard"><span class="tb-card-label"><span class="tb-ico" aria-hidden="true">⏰</span>En retard</span><span class="tb-card-val tb-bad" data-k="en_retard">—</span><span class="tb-card-note">Échéance dépassée, non terminés</span></div>
+      <div class="tb-card" id="carte-avancement"><span class="tb-card-label"><span class="tb-ico" aria-hidden="true">📈</span>Avancement moyen</span><span class="tb-card-val"><span data-k="avancement_moyen">—</span> %</span><span class="tb-card-note">Projets actifs (hors terminés et abandonnés)</span></div>
+    </section>
+
+    <div class="tb-bar" id="actions">
+      <button type="button" class="tb-btn tb-btn-primary" id="btn-nouveau">+ Nouveau projet</button>
+      <p class="tb-msg" id="msg-action" role="status"></p>
+    </div>
+
+    <form class="tb-form" id="formulaire" hidden autocomplete="off">
+      <h2 class="tb-h2" id="titre-form">Nouveau projet</h2>
+      <div class="tb-grid">
+        <label class="tb-field tb-field-wide">Nom du projet *<input class="tb-input" name="nom" required maxlength="140" placeholder="ex. Site web Résidence Ebla Two"></label>
+        <label class="tb-field">Plateforme<select class="tb-input" name="plateforme"><option>Claude</option><option>ChatGPT</option><option>Codex</option><option>Gemini</option><option>Google AI Studio</option><option>Autre</option></select></label>
+        <label class="tb-field">Type<select class="tb-input" name="type"><option>Projet / espace</option><option>Conversation</option><option>Code / dépôt</option><option>Application / artifact</option><option>GPT / Gem personnalisé</option><option>Agent / automatisation</option><option>Document / rapport</option><option>Image / vidéo</option><option>Autre</option></select></label>
+        <label class="tb-field">Statut<select class="tb-input" name="statut"><option>Idée</option><option selected>En cours</option><option>En pause</option><option>Terminé</option><option>Abandonné</option></select></label>
+        <label class="tb-field">Priorité<select class="tb-input" name="priorite"><option>Haute</option><option selected>Moyenne</option><option>Basse</option></select></label>
+        <label class="tb-field">Avancement (%)<input class="tb-input" name="avancement" type="number" min="0" max="100" step="5" value="0"></label>
+        <label class="tb-field">Domaine / client<input class="tb-input" name="client" maxlength="80" placeholder="ex. Auto Hall, Hicotech, Ebla"></label>
+        <label class="tb-field">Date de début<input class="tb-input" name="debut" type="date"></label>
+        <label class="tb-field">Échéance<input class="tb-input" name="echeance" type="date"></label>
+        <label class="tb-field tb-field-wide">Lien (conversation, projet, dépôt…)<input class="tb-input" name="lien" type="url" placeholder="https://claude.ai/project/…"></label>
+        <label class="tb-field tb-field-wide">Notes / prochaine étape<textarea class="tb-input" name="notes" maxlength="600"></textarea></label>
+      </div>
+      <div class="tb-bar">
+        <button type="submit" class="tb-btn tb-btn-primary">Enregistrer</button>
+        <button type="button" class="tb-btn" id="btn-annuler">Annuler</button>
+      </div>
+    </form>
+
+    <section class="tb-section tb-boxed" id="repartition">
+      <div><h2 class="tb-h2">Projets par plateforme</h2><p class="tb-sub">Chaque barre est découpée par statut. Cliquez sur une barre pour filtrer la liste.</p></div>
+      <div class="tb-chart" id="g-plateformes"></div>
+    </section>
+
+    <section class="tb-section" id="analyses">
+      <div><h2 class="tb-h2">Analyses</h2><p class="tb-sub">Pointez un élément pour le détail, cliquez pour filtrer la liste.</p></div>
+      <div class="tb-charts">
+        <div class="tb-card" id="carte-statuts"><h3 class="tb-h3">Répartition par statut</h3><div class="tb-chart" id="g-statuts"></div></div>
+        <div class="tb-card" id="carte-types"><h3 class="tb-h3">Projets par type</h3><div class="tb-chart" id="g-types"></div></div>
+        <div class="tb-card" id="carte-clients"><h3 class="tb-h3">Projets par domaine / client</h3><p class="tb-sub">Les 8 plus fréquents</p><div class="tb-chart" id="g-clients"></div></div>
+        <div class="tb-card" id="carte-avpf"><h3 class="tb-h3">Avancement moyen par plateforme</h3><p class="tb-sub">Projets actifs uniquement</p><div class="tb-chart" id="g-avpf"></div></div>
+        <div class="tb-card tb-card-wide" id="carte-mois"><h3 class="tb-h3">Projets lancés par mois</h3><p class="tb-sub">12 derniers mois, selon la date de début (ou de création)</p><div class="tb-chart" id="g-mois"></div></div>
+      </div>
+    </section>
+
+    <section class="tb-section tb-boxed" id="echeancier">
+      <div><h2 class="tb-h2">Échéancier</h2><p class="tb-sub">Les 15 projets actifs les plus proches de leur échéance. Pointillé : aujourd’hui ; partie foncée : avancement. Cliquez pour modifier.</p></div>
+      <div class="tb-chart" id="g-gantt"></div>
+    </section>
+
+    <section class="tb-section" id="liste">
+      <div><h2 class="tb-h2">Tous les projets</h2><p class="tb-sub"><span id="compte">—</span> projet(s) affiché(s), du plus récemment mis à jour au plus ancien.</p></div>
+      <div class="tb-bar" id="filtres">
+        <select class="tb-select" id="f-plateforme" aria-label="Plateforme"><option value="">Toutes les plateformes</option><option>Claude</option><option>ChatGPT</option><option>Codex</option><option>Gemini</option><option>Google AI Studio</option><option>Autre</option></select>
+        <select class="tb-select" id="f-statut" aria-label="Statut"><option value="">Tous les statuts</option><option>Idée</option><option>En cours</option><option>En pause</option><option>Terminé</option><option>Abandonné</option></select>
+        <input class="tb-input" id="f-q" type="search" placeholder="Rechercher un projet, un client…" aria-label="Rechercher">
+        <button type="button" class="tb-btn" id="btn-reinit" hidden>Effacer les filtres</button>
+      </div>
+      <p class="tb-empty" id="vide" hidden>Aucun projet pour l’instant. Cliquez sur « + Nouveau projet » pour ajouter le premier.</p>
+      <p class="tb-empty" id="aucun-resultat" hidden>Aucun projet ne correspond à ces filtres.</p>
+      <div class="tb-tablewrap" id="tableau-wrap">
+        <table class="tb-table">
+          <thead><tr><th>Projet</th><th>Plateforme</th><th>Type</th><th>Statut</th><th>Priorité</th><th>Avancement</th><th>Domaine / client</th><th>Échéance</th><th>Mis à jour</th><th>Actions</th></tr></thead>
+          <tbody id="lignes"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
